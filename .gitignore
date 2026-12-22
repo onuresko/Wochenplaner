@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+release/
+bilder.json
+*.wochenplan.json
+Wochenplaner_Privat_*.json
+*.pdf
