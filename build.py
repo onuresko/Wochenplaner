@@ -3,11 +3,15 @@ import argparse
 import json
 from pathlib import Path
 import re
-import sys
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 INDEX = ROOT / 'index.html'
+WEB_LINKS = '''<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+'''
 ORDER = ['derived','paint','model','year','recommend','ui','dialogs','preview','updates','main']
 DATA = ['assets','wpPoppinsLicence','wpFontLicence','thirdPartyLicenses','pdfWorker','pdfWrite','pdfRead']
 
@@ -31,7 +35,14 @@ def assemble(assets=None):
         data=json.dumps(content,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
         blocks['assets']='<script id="assets" type="application/json">'+data+'</script>'
     frame=(SRC/'frame.html').read_text(encoding='utf-8').replace('%%CSS%%',(SRC/'style.css').read_text(encoding='utf-8'))
-    code="(()=>{\n'use strict';\nconst shell="+json.dumps(frame,ensure_ascii=False)+";\n"
+    tab_icon=(SRC/'tab-icon.svg').read_text(encoding='utf-8').strip()
+    frame=frame.replace('%%TAB_ICON%%',quote(tab_icon,safe=''))
+    # Die direkt aus der App weitergegebene Datei funktioniert ohne Begleitdateien.
+    shell=frame.replace('%%WEB_LINKS%%','')
+    frame=frame.replace('%%WEB_LINKS%%',WEB_LINKS)
+    if frame.count(WEB_LINKS)!=1 or not tab_icon or 'data:image/svg+xml,%3Csvg' not in frame:
+        raise SystemExit('Bitte die Verweise auf die App-Symbole prüfen.')
+    code="(()=>{\n'use strict';\nconst shell="+json.dumps(shell,ensure_ascii=False)+";\n"
     code+='\n'.join((SRC/(name+'.js')).read_text(encoding='utf-8') for name in ORDER)+"\n})();"
     if '</script' in code.lower() or frame.count('%%SCRIPTS%%')!=1:
         raise SystemExit('Bitte die HTML-Vorlage oder den JavaScript-Code prüfen.')
@@ -43,7 +54,7 @@ def main():
     parser.add_argument('--check',action='store_true',help='Stimmt index.html mit den Quellen überein?')
     parser.add_argument('--export-assets',metavar='DATEI',help='Bild- und Schriftdaten aus der HTML-Datei auslesen')
     parser.add_argument('--assets',metavar='DATEI',help='Aktualisierte Bild- und Schriftdaten einbetten')
-    parser.add_argument('--release',metavar='ORDNER',help='Zusätzlich eine Kopie namens Wochenplaner.html erzeugen')
+    parser.add_argument('--release',metavar='ORDNER',help='Die eigenständige Datei Wochenplaner.html erzeugen')
     cfg=parser.parse_args()
     if cfg.export_assets:
         value=element(extract(INDEX.read_text(encoding='utf-8'))['assets'])
@@ -62,7 +73,7 @@ def main():
     if cfg.release:
         directory=Path(cfg.release)
         directory.mkdir(parents=True,exist_ok=True)
-        (directory/'Wochenplaner.html').write_bytes(html)
+        (directory/'Wochenplaner.html').write_bytes(html.replace(WEB_LINKS.encode('utf-8'),b'',1))
     print(f'Wochenplaner erstellt ({len(html)} Bytes).')
 
 if __name__=='__main__':

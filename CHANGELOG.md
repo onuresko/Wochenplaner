@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.1.1
+
+- Beim Hinzufügen zum Mac-Dock bietet Safari einen petrolfarbenen Kalender mit weißem Häkchen und gelbem Stift als App-Symbol an.
+- Der Browser-Tab verwendet eine vereinfachte Version des Symbols. Diese ist auch in der heruntergeladenen HTML-Datei enthalten.
+
 ## 1.1.0
 
 - Im Layout „Modern“ fliegen jetzt 25 Klassentiere im Papierflieger. Neben der Maus gibt es 24 neue Tiere.

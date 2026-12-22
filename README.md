@@ -12,6 +12,12 @@ Der Wochenplaner erstellt ein A4-Deckblatt für die Klasse. Das Blatt lässt sic
 4. Wähle unter „Rückmeldung“ die Kontrollspalten, Bemerkungen und Unterschriften.
 5. Speichere das Blatt als PDF. Über das Menü neben „PDF speichern“ kannst du auch einen Klassensatz mit wechselnden Motiven ausgeben.
 
+## Im Dock auf dem Mac
+
+Öffne den [Wochenplaner](https://onuresko.github.io/Wochenplaner/) ab macOS Sonoma 14 in Safari. Wähle im Menü „Ablage“ den Eintrag „Zum Dock hinzufügen“. Prüfe den Namen „Wochenplaner“ und das Kalendersymbol und klicke auf „Hinzufügen“.
+
+Die Web-App hat ihren eigenen Speicher. Wenn du bereits Pläne im Browser angelegt hast, übertrage sie mit der [privaten Sicherung](#vorlagen-und-sicherungen).
+
 ## Klassentiere
 
 Wähle unter „Gestaltung“ das Layout „Modern“. Klicke auf das Bild im Wochenplan oder auf „Alle 25 Tiere“. Du kannst auch den Papierflieger ohne Tier verwenden. Mit „In Farbe drucken“ wechselst du zwischen Farbe und Graustufen.
@@ -39,6 +45,7 @@ Die ausführbare Datei ist `index.html`. Die bearbeitbaren Quelldateien liegen i
 - `src/year.js` und `src/recommend.js` steuern den Bildkalender. Die Ferien in Baden-Württemberg folgen dem [Ferienkalender des Landes](https://km.baden-wuerttemberg.de/de/service/ferien) bis Sommer 2030.
 - `src/derived.js` und `src/paint.js` zeichnen die PDF-Seite. Die Vorschau zeigt dieselbe PDF.
 - `src/updates.js` enthält die Versionsnummer und die Update-Prüfung.
+- `src/app-icon.svg` und `src/tab-icon.svg` enthalten die Symbole. Nur bei Änderungen an den Grafiken brauchst du Node.js mit `sharp`. Erzeuge dann mit `node src/render-icons.cjs` die PNG-Dateien neu und baue anschließend die App.
 
 ### Neue Version erstellen
 
@@ -49,6 +56,8 @@ python3 build.py --release release
 python3 build.py --check
 ```
 
-Der erste Befehl aktualisiert `index.html` und legt eine identische Kopie unter `release/Wochenplaner.html` an. Prüfe vor dem Veröffentlichen ein Deckblatt, den PDF-Export und das Öffnen einer bestehenden Vorlage. Übernimm die Quelldateien und die aktualisierte `index.html` gemeinsam ins Repository. Erstelle dann eine reguläre GitHub-Veröffentlichung mit einem Tag wie `v1.0.0` und hänge die Datei `Wochenplaner.html` unter genau diesem Namen an. So bleibt der Downloadlink gleich.
+Der erste Befehl aktualisiert `index.html` und erzeugt `release/Wochenplaner.html`. Die Webversion verweist auf das Manifest und die PNG-Symbole. Die eigenständige Datei enthält das Tab-Symbol direkt und benötigt keine weiteren Dateien.
+
+Prüfe vor dem Veröffentlichen ein Deckblatt, den PDF-Export und das Öffnen einer bestehenden Vorlage. Übernimm die Quelldateien und die aktualisierte `index.html` gemeinsam ins Repository. Erstelle dann eine reguläre GitHub-Veröffentlichung mit einem Tag wie `v1.0.0` und hänge die Datei `Wochenplaner.html` unter genau diesem Namen an. So bleibt der Downloadlink gleich.
 
 Zum Bearbeiten der eingebetteten Bilddaten kannst du `python3 build.py --export-assets bilder.json` verwenden. Die überarbeitete Datei bindest du mit `python3 build.py --assets bilder.json --release release` ein. Bei neuen Motiven müssen Bild, Vorschaubild, Beschriftung und Themenzuordnung zusammenpassen.

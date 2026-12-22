@@ -1,6 +1,6 @@
 
 // Die App läuft ohne Netzwerk. Abfragen sind manuell oder ausdrücklich aktiviert.
-const version='1.1.0';
+const version='1.1.1';
 const project='onuresko/Wochenplaner';
 const homepage='https://github.com/'+project;
 const releaseURL=homepage+'/releases/latest';
