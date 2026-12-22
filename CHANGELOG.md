@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.1.0
+
+- Im Layout „Modern“ fliegen jetzt 25 Klassentiere im Papierflieger. Neben der Maus gibt es 24 neue Tiere.
+- Die Auswahl öffnet sich über das Bild auf dem Wochenplan oder über „Alle 25 Tiere“.
+- Das Klassentier bleibt beim Wochenwechsel, in Vorlagen und im Klassensatz erhalten. Alle Tiere lassen sich in Farbe oder in Graustufen drucken.
+- Ältere Pläne und Vorlagen zeigen weiterhin die Maus oder den Papierflieger ohne Tier.
+
 ## 1.0.0
 
 - Eigenständiger Wochenplaner mit drei Layouts und 53 Motiven.

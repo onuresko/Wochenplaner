@@ -4,6 +4,15 @@ const methods={solo:'Allein · Kind 1',solo2:'Allein · Kind 2',pair:'Partnerarb
 const badges={book:'Buch',dice:'Würfel',star:'Stern',pen:'Stift',none:'Ohne Symbol'};
 const colNames={mat:'Material',how:'Sozialform',done:'Aufgabe erledigt',self:'Selbstkontrolle durch das Kind',teacher:'Kürzel der Lehrkraft'};
 const layouts={school:'Schulkinder',modern:'Modern',classic:'Klassisch'};
+const animalLabels=Object.freeze({
+ monkey:'Affe',bear:'Bär',bee:'Biene',dolphin:'Delfin',squirrel:'Eichhörnchen',
+ elephant:'Elefant',owl:'Eule',frog:'Frosch',fox:'Fuchs',giraffe:'Giraffe',
+ rabbit:'Hase',dog:'Hund',hedgehog:'Igel',cat:'Katze',koala:'Koala',
+ lion:'Löwe',ladybug:'Marienkäfer',mouse:'Maus',panda:'Panda',penguin:'Pinguin',
+ turtle:'Schildkröte',tiger:'Tiger',raccoon:'Waschbär',wolf:'Wolf',zebra:'Zebra',
+ none:'Ohne Tier'
+});
+const animalKeys=Object.keys(animalLabels).filter(k=>k!=='none');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const iso=d=>d.toISOString().slice(0,10);
 function shift(str,n){let d=new Date(str+'T12:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)}
@@ -22,7 +31,7 @@ const allRows=p=>p.sections.flatMap(s=>s.rows);
 const rowCount=p=>allRows(p).length;
 function initial(){
  const start=monday();
- return {heading:'Wochenplan',group:'',name:'',start,end:shift(start,4),design:'school',autoMotif:true,useBW:true,motifPicks:{},motif:recommendation(start,true).pick,color:true,mouse:true,
+ return {heading:'Wochenplan',group:'',name:'',start,end:shift(start,4),design:'school',autoMotif:true,useBW:true,motifPicks:{},motif:recommendation(start,true).pick,color:true,animal:'mouse',
   sections:[
    {title:'Deutsch',badge:'book',rows:[row('Lesetext der Woche','book'),row('Lernwörter üben','notes','solo2'),row('Rechtschreibwerkstatt'),row('Lesetandem','book','pair'),row('Schönschreiben','pen','solo2'),row('Sätze ordnen','sheet','pair')]},
    {title:'Mathe',badge:'dice',rows:[row('Kopfrechnen','sheet','solo2'),row('Sachaufgaben','book','pair'),row('Grundrechenarten'),row('Schriftlich addieren','notes','solo2'),row('Rechenkonferenz','notes','team')]},
@@ -42,7 +51,9 @@ function normalize(input,local=false){
  if(goodDate(input.start)&&goodDate(input.end)&&input.end>=input.start){p.start=input.start;p.end=input.end}
  p.design=pick(input.design,layouts,'school');p.motif=pick(input.motif,motifLabels,'checklist');
  picturePrefs(p,input,local);
- p.color=input.color!==false;p.mouse=input.mouse!==false;
+ p.color=input.color!==false;
+ // Version 1.0 und die Werkstatt 2.4 kannten nur den Schalter für die Maus.
+ p.animal=pick(input.animal,animalLabels,input.mouse===false?'none':'mouse');
  p.sections=input.sections.map(s=>{
   validate(s&&Array.isArray(s.rows)&&s.rows.length>=1&&s.rows.length<=18);
   return {title:txt(s.title,'',34),badge:pick(s.badge,badges,'none'),rows:s.rows.map(r=>{
@@ -71,7 +82,8 @@ function loadFile(raw){
  }
  if(raw?.format==='arbeitsblatt-werkstatt'&&raw.plan?.deckblatt&&Array.isArray(raw.plan.titles)){
   const p=initial(),q=raw.plan,c=q.deckblatt;
-  for(const k of ['heading','group','motif','design','mouse'])if(c[k]!=null)p[k]=c[k];
+  for(const k of ['heading','group','motif','design'])if(c[k]!=null)p[k]=c[k];
+  p.animal=c.mouse===false?'none':'mouse';
   p.color=c.print==='color';p.autoMotif=q.weekly?.art!==false;
   p.sections.forEach((s,i)=>s.title=c.sections?.[i]??s.title);
   allRows(p).forEach((r,i)=>Object.assign(r,row(i===13?c.last||'':q.titles[i]||'',c.material?.[i],c.method?.[i])));

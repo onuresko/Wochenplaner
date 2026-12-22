@@ -21,6 +21,16 @@ async function action(a,b){
   case 'next':datesBox(true);break;
   case 'now':case 'upcoming':$('start').value=shift(monday(),a==='now'?0:7);$('end').value=shift($('start').value,4);datePreview();break;
   case 'gallery':gallery();break;
+  case 'animals':animalGallery();break;
+  case 'animal':{
+   if(plan.design!=='modern'||!Object.hasOwn(animalLabels,id))break;
+   closeDlg();
+   if(plan.animal!==id){
+    remember();plan.animal=id;refreshed();
+    if(!mobile()||document.body.classList.contains('showpage'))$('viewport').scrollTop=0;
+   }
+   break;
+  }
   case 'weekly':gallery(true);break;
   case 'resetpic':remember();delete plan.motifPicks[weekId(plan.start)];resolvePicture(plan);closeDlg();refreshed();break;
   case 'layout':if(plan.design!==id){remember();plan.design=id;refreshed()}break;

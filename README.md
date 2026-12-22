@@ -2,15 +2,21 @@
 
 Der Wochenplaner erstellt ein A4-Deckblatt für die Klasse. Das Blatt lässt sich direkt bearbeiten, drucken und als PDF speichern.
 
-[Wochenplaner herunterladen](https://github.com/onuresko/Wochenplaner/releases/latest/download/Wochenplaner.html) · [Alle Versionen und Neuerungen](https://github.com/onuresko/Wochenplaner/releases)
+[Im Browser öffnen](https://onuresko.github.io/Wochenplaner/) · [Wochenplaner herunterladen](https://github.com/onuresko/Wochenplaner/releases/latest/download/Wochenplaner.html) · [Alle Versionen und Neuerungen](https://github.com/onuresko/Wochenplaner/releases)
 
 ## Einstieg
 
-1. Lade `Wochenplaner.html` herunter und öffne die Datei im Browser. Die App funktioniert auch offline.
-2. Trage unter „Gestaltung“ deine Klasse und den Zeitraum ein. Im Layout „Schulkinder“ kannst du ein passendes Wochenmotiv auswählen.
+1. Öffne den Wochenplaner über den Browserlink oder lade `Wochenplaner.html` für die Offline-Nutzung herunter.
+2. Trage unter „Gestaltung“ deine Klasse und den Zeitraum ein. Im Layout „Schulkinder“ kannst du ein passendes Wochenmotiv auswählen. Im Layout „Modern“ kannst du dein Klassentier festlegen.
 3. Ersetze die Beispielaufgaben oder klicke unter „Aufgaben“ auf „Texte leeren“. Die Symbole für Material und Sozialform kannst du für jede Aufgabe einzeln ändern.
 4. Wähle unter „Rückmeldung“ die Kontrollspalten, Bemerkungen und Unterschriften.
 5. Speichere das Blatt als PDF. Über das Menü neben „PDF speichern“ kannst du auch einen Klassensatz mit wechselnden Motiven ausgeben.
+
+## Klassentiere
+
+Wähle unter „Gestaltung“ das Layout „Modern“. Klicke auf das Bild im Wochenplan oder auf „Alle 25 Tiere“. Du kannst auch den Papierflieger ohne Tier verwenden. Mit „In Farbe drucken“ wechselst du zwischen Farbe und Graustufen.
+
+Das Tier bleibt beim Wochenwechsel und auf allen Blättern eines Klassensatzes gleich. Wenn du mehrere Klassen unterrichtest, kannst du für jede Klasse eine eigene Vorlage mit ihrem Tier speichern.
 
 ## Updates
 
@@ -29,6 +35,7 @@ Eine private Sicherung enthält auch Namen und Bemerkungen. Gib sie nicht weiter
 Die ausführbare Datei ist `index.html`. Die bearbeitbaren Quelldateien liegen in `src/`. Schriften, Motive, PDF-Bibliotheken und ihre Lizenztexte sind direkt in der HTML-Datei enthalten. Das Programm `build.py` übernimmt diese Daten beim Erstellen einer neuen Version.
 
 - In `src/model.js` stehen die Felder und die Startvorlage.
+- Für ein weiteres Klassentier ergänze eine eindeutige Kennung in `animalLabels` und in den Bilddaten unter `animals`. Pro Tier enthalten `color`, `mono` und `thumb` je ein Base64-kodiertes JPEG für Farbdruck, Graustufen und Vorschau. Die Galerie zeigt die Einträge in der Reihenfolge von `animalLabels` an.
 - `src/year.js` und `src/recommend.js` steuern den Bildkalender. Die Ferien in Baden-Württemberg folgen dem [Ferienkalender des Landes](https://km.baden-wuerttemberg.de/de/service/ferien) bis Sommer 2030.
 - `src/derived.js` und `src/paint.js` zeichnen die PDF-Seite. Die Vorschau zeigt dieselbe PDF.
 - `src/updates.js` enthält die Versionsnummer und die Update-Prüfung.

@@ -9,7 +9,7 @@
  async function picture(key,cx,cy,mw,mh){
   if(key==='none')return;
   if(!sprites.has(key)){
-   const src=key==='mouse'?art:art.drawings[key];
+   const src=art.animals[key]??art.drawings[key];
    sprites.set(key,await pdf.embedJpg(mono?src.mono:src.color));
   }
   const img=sprites.get(key),s=Math.min(mw/img.width,mh/img.height);
@@ -23,7 +23,7 @@
    page.pushOperators(lib.pushGraphicsState(),lib.concatTransformationMatrix(w*f,0,0,h*f,467-w*f/2,H-68-h*f/2),lib.drawObject(id),lib.popGraphicsState());
    hit(363,9,205,116,'motif','Motiv auswählen','gallery');
  }else if(!classic){
-   if(p.mouse)await picture('mouse',477,66,182,113);
+   if(p.animal!=='none')await picture(p.animal,477,66,182,113);
    else {
     curve('M0 11 L101 0 L70 47 L45 31 L33 43 L32 26 Z',438,41,white,ink,1.7);
     curve('M0 11 L32 26 L101 0 Z M33 43 L45 31 L101 0 Z',438,41,cols[0][0],ink,1.35);
@@ -31,7 +31,7 @@
     curve('M0 17 Q18 -7 33 8 Q45 20 33 23 Q19 24 31 7 Q39 -2 57 9',376,68,null,muted,1.2,1,{borderDashArray:[3,4]});
     star(532,87,sun);
    }
-   hit(382,8,183,116,'mouse','Kopfbild wechseln','mouse');
+   hit(382,8,187,116,'animal','Klassentier auswählen · '+animalLabels[p.animal],'animals');
  }
  const maxTitle=classic?522:303;
  const t=p.heading.trim()||'Wochenplan';

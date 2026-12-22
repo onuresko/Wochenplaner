@@ -45,7 +45,7 @@ function runSpot(b){
  if(kind==='pick')return pick(key);
  if(kind==='gallery')return gallery();
  if(kind==='dates')return datesBox();
- if(kind==='mouse'){remember();plan.mouse=!plan.mouse;refreshed();return}
+ if(kind==='animals'&&plan.design==='modern')return animalGallery();
  if(kind==='columns'||kind==='footer')return goTab('feedback',key);
  if(kind==='check'){
   remember();set(key,!val(key));b.setAttribute('aria-pressed',String(val(key)));refreshed(false);return

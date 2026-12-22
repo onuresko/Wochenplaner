@@ -16,6 +16,11 @@ function pick(key){
  dlg('symbols',obj===badges?'Fachsymbol':obj===methods?'Sozialform':'Material',
  `<div class="choices bigpick">${Object.entries(obj).map(([v,t])=>`<button class="pick" data-act="symbol" data-id="${v}" aria-pressed="${v===val(key)}">${obj===badges&&v==='book'?ico('book'):img(v)}${esc(t)}</button>`).join('')}</div>`);
 }
+function animalGallery(){
+ dlg('animals','Klassentier auswählen',
+  `<div class="animals" id="gallery">${animalKeys.map(animalTile).join('')}</div>`);
+ $('actions').innerHTML=`<button class="chip" data-act="animal" data-id="none" aria-pressed="${plan.animal==='none'}">${animalImage('none')}Papierflieger ohne Tier</button>`;
+}
 function gallery(weekly=false){
  const r=recommendation(plan.start,plan.useBW);
  dlg('gallery',weekly?'Motive für KW '+r.week+' · '+r.reason:'Alle 53 Motive',`<div class="gtools"><label>Thema<select id="theme">${opts({all:'Alle Themen',weekly:'Zur Woche · '+r.reason,...Object.fromEntries(motifGroups.map(g=>[g.id,g.title]))},weekly?'weekly':'all')}</select></label><label>Motiv suchen<input id="query" type="search" placeholder="z. B. Weltraum"></label></div><div id="gallery"></div>`);
@@ -98,7 +103,7 @@ function saveTemplate(){
  const suggestion=saves.some(s=>s.name===base)?base+' '+(saves.length+1):base;
  dlg('save','Als Vorlage speichern',`<div class="stack"><label>Name der Vorlage<input type="text" id="templateName" value="${esc(suggestion)}" maxlength="55" autocomplete="off"></label>
  ${check('withTasks','Aufgabentexte merken',true)}
- <p>Klasse, Fächer, Symbole und Einstellungen bleiben erhalten. Bei aktiver Automatik richtet sich das Bild nach der Woche. Namen, Bemerkungen und Häkchen werden weggelassen.</p>
+ <p>Klasse, Fächer, Symbole und Einstellungen bleiben erhalten. ${plan.design==='modern'?'Das gewählte Kopfbild bleibt auch in der nächsten Woche gleich. ':plan.design==='school'?'Bei aktiver Automatik richtet sich das Bild nach der Woche. ':''}Namen, Bemerkungen und Häkchen werden weggelassen.</p>
  <p>${okStorage?'Die Vorlage bleibt in diesem Browser. Unter „Meine Vorlagen“ kannst du sie auch als Datei weitergeben.':'Für diesen Browser ist kein Speicher verfügbar. Speichere die Vorlage als Datei.'}</p>
  </div>`,okStorage?'Speichern':'Datei speichern',()=>{
   const name=$('templateName').value.trim(),tasks=$('withTasks').checked;
@@ -119,7 +124,7 @@ function templates(){
  dlg('templates','Meine Vorlagen',`<div class="stack">
  <p>Beim Öffnen einer Vorlage bleibt der aktuell gewählte Zeitraum erhalten.</p>
  ${saves.map(({name,data,tasks},i)=>`<div class="saved">
- <button class="open" data-act="load" data-id="${i}"><strong>${esc(name)}</strong><span class="muted">${rowCount(data)} ${rowCount(data)===1?'Zeile':'Zeilen'} · ${tasks?'Mit Aufgaben':'Nur Aufbau'}</span></button>
+ <button class="open" data-act="load" data-id="${i}"><strong>${esc(name)}</strong><span class="muted">${data.design==='modern'?animalLabels[data.animal]+' · ':''}${rowCount(data)} ${rowCount(data)===1?'Zeile':'Zeilen'} · ${tasks?'Mit Aufgaben':'Nur Aufbau'}</span></button>
  ${tool('fileout','download','Vorlage als Datei speichern',`data-id="${i}"`)}${tool('forget','trash','Vorlage löschen',`data-id="${i}"`)}
  </div>`).join('')||`<p>Noch keine Vorlage gespeichert. Du kannst den aktuellen Aufbau hier für weitere Wochen sichern.</p>`}
  ${btn('save','Aktuellen Aufbau speichern','bookmark','btn soft')}

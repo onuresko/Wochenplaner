@@ -84,11 +84,29 @@ function step(from,to){
 function replacePlan(p,message){
  remember();plan=clone(p);closeDlg();tab='design';panel(true);$('viewport').scrollTop=0;refreshed(false);toast(message);
 }
+function animalImage(k){
+ if(k==='none')return `<svg class="plane" aria-hidden="true" viewBox="0 0 120 80" fill="#d6f2ee" stroke="#172b42" stroke-width="2.2" stroke-linejoin="round"><path d="M8 27 109 16 78 63 53 47 41 59 40 42Z" fill="white"/><path d="M8 27 40 42 109 16ZM41 59 53 47 109 16Z"/><path d="M40 42 41 59 53 47 109 16Z" fill="#77d2c5"/></svg>`;
+ return `<img alt="" src="data:image/jpeg;base64,${art.animals[k].thumb}">`;
+}
+function animalTile(k){
+ return `<button class="tile" data-act="animal" data-id="${k}" aria-pressed="${plan.animal===k}">${animalImage(k)}${animalLabels[k]}</button>`;
+}
+function animalCard(p){
+ return `<button class="weekPic animalCard" data-act="animals" aria-haspopup="dialog">
+ ${animalImage(p.animal)}<span><small>Klassentier</small><strong>${animalLabels[p.animal]}</strong></span><b>Ändern</b></button>`;
+}
+function animalSettings(p){
+ const top=['mouse','fox','hedgehog','owl','bear','lion'];
+ if(!top.includes(p.animal))top[0]=p.animal;
+ return group(header('Klassentier',btn('animals','Alle '+animalKeys.length+' Tiere','grid','text','aria-haspopup="dialog"'))+
+  `<div class="choices animals">${top.map(animalTile).join('')}</div>`+toggle('color','In Farbe drucken'));
+}
 function mini(key){
  const modern=key==='modern',plain=key==='classic';
+ const animal=plan.animal;
  const a=modern?['#91dbd1','#ffc3aa','#f9d880']:plain?['#a6b0b4','#a6b0b4','#a6b0b4']:['#c1cdcf','#c1cdcf','#c1cdcf'];
  return `<svg class="mini" viewBox="0 0 74 79" fill="none" aria-hidden="true"><rect x="10" y="1" width="54" height="76" rx="3.3" fill="white" stroke="#adbcbe"/><rect x="15" y="7" width="${plain?35:23}" height="3.5" rx="1" fill="#4a5b61"/><rect x="15" y="13" width="19" height="1.8" rx=".8" fill="#abbabb"/>
- ${plain?'':`<image x="40" y="4" width="21" height="13" href="data:image/${modern?'jpeg;base64,'+art.color:'png;base64,'+art.school.thumb.checklist}"/>`}
+ ${plain?'':modern&&animal==='none'?'<path d="M41 8 60 5 54 16 49 12 47 14 47 11Z M47 11 60 5" fill="#95ded3" stroke="#172b42" stroke-width=".7"/>':`<image x="40" y="4" width="21" height="13" href="data:image/${modern?'jpeg;base64,'+art.animals[animal].thumb:'png;base64,'+art.school.thumb.checklist}"/>`}
  ${a.map((c,i)=>`<g transform="translate(15,${20+i*18})"><rect width="44" height="15" rx="1" stroke="#aab9bc" stroke-width=".65"/><rect width="44" height="4.3" rx=".55" fill="${c}"/><path d="M0 9.5H44M28 0v15M34 0v15M39 0v15" stroke="#a6b7b9" stroke-width=".65"/><path d="M3 7h16M3 12h19" stroke="#adbbbf" stroke-width="1"/></g>`).join('')}</svg>`;
 }
 function motifTile(k){return `<button class="tile" data-act="motif" data-id="${k}" aria-pressed="${plan.motif===k}">${thumb(k)}${motifLabels[k]}</button>`}
@@ -97,11 +115,11 @@ function designPanel(){
  return group(header('Kopfzeile')+`<div class="pair">${input('heading','Titel',42,'Wochenplan')}${input('group','Klasse',30,'z. B. 3a')}</div>
  <div class="legend"><div class="between"><span>Zeitraum</span><span class="weekno">KW ${week(p.start)}</span></div>
  <div class="range">${tool('prevWeek','prev','Eine Woche zurück')}${btn('dates',date(p.start,p.end),'calendar','',`title="Zeitraum bearbeiten"`)}${tool('nextWeek','next','Eine Woche vor')}</div></div>
- ${p.design==='school'?weekCard(p,true):''}
+ ${p.design==='school'?weekCard(p,true):p.design==='modern'?animalCard(p):''}
  ${p.name?input('name','Name des Kindes',42,'Leer lassen für eine Schreiblinie'):`<div id="namefield" hidden>${input('name','Name des Kindes',42,'Leer lassen für eine Schreiblinie')}</div><div class="between">${btn('addname','Name eintragen','plus','text')}</div>`}`)+
  group(header('Layout')+`<div class="choices">${Object.entries(layouts).map(([id,t])=>`<button class="tile layout" data-act="layout" data-id="${id}" aria-pressed="${p.design===id}">${mini(id)}${t}</button>`).join('')}</div>`)+
  (p.design==='school'?imageSettings(p):
- p.design==='modern'?group(header('Gestaltung')+toggle('color','In Farbe drucken')+toggle('mouse','Maus im Papierflieger')):'');
+ p.design==='modern'?animalSettings(p):'');
 }
 function pickButton(key,num){
  const options=keysFor(key),value=val(key);
