@@ -1,0 +1,17 @@
+{
+  "name": "Wochenplaner",
+  "short_name": "Wochenplaner",
+  "lang": "de",
+  "description": "Wochenpläne für die Grundschule erstellen und als PDF speichern.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#11685b",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}
